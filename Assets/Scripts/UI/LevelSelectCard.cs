@@ -29,7 +29,10 @@ public class LevelSelectCard : MonoBehaviour
         bestText.text = bestScore > 0 ? "BEST " + bestScore.ToString("N0") : (unlocked ? "NOT PLAYED" : "");
 
         for (int i = 0; i < stars.Length; i++)
+        {
             stars[i].color = i < starCount ? starOnColor : starOffColor;
+            stars[i].enabled = unlocked;   // a locked card shows a padlock instead
+        }
 
         lockOverlay.SetActive(!unlocked);
         button.interactable = unlocked;

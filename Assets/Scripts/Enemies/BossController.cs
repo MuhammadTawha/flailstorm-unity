@@ -60,7 +60,7 @@ public class BossController : MonoBehaviour
         Instance = this;
         rb = GetComponent<Rigidbody>();
         Health = new HealthSystem(coreHealth);
-        if (coreRenderer != null) coreMaterial = coreRenderer.material;
+        if (coreRenderer != null) { coreMaterial = coreRenderer.material; coreMaterial.EnableKeyword("_EMISSION"); }
     }
 
     void Start()
@@ -220,7 +220,7 @@ public class BossController : MonoBehaviour
 
     void SetCoreGlow()
     {
-        if (coreMaterial != null) coreMaterial.SetColor("_EmissionColor", (IsShielded ? shieldedColor : exposedColor) * 3f);
+        if (coreMaterial != null) coreMaterial.SetColor("_EmissionColor", (IsShielded ? shieldedColor : exposedColor) * 1.6f);
     }
 
     // Touching the boss hurts

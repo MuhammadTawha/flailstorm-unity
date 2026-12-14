@@ -80,7 +80,11 @@ public class GameManager : MonoBehaviour
 
         foreach (Renderer r in accentRenderers)
         {
-            if (r != null) r.material.SetColor("_EmissionColor", Level.accentColor * 3f);
+            if (r != null)
+            {
+                r.material.EnableKeyword("_EMISSION");
+                r.material.SetColor("_EmissionColor", Level.accentColor * 1.4f);
+            }
         }
         if (accentLight != null) accentLight.color = Level.accentColor;
 

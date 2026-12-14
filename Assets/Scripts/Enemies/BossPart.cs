@@ -18,7 +18,7 @@ public class BossPart : MonoBehaviour
     void Awake()
     {
         if (boss == null) boss = GetComponentInParent<BossController>();
-        if (partRenderer != null) material = partRenderer.material;
+        if (partRenderer != null) { material = partRenderer.material; material.EnableKeyword("_EMISSION"); }
     }
 
     public void TakeHit(int damage, float impactSpeed, Vector3 point)
@@ -50,7 +50,7 @@ public class BossPart : MonoBehaviour
         if (flashTimer > 0f)
         {
             flashTimer -= Time.deltaTime;
-            if (flashTimer <= 0f && material != null) material.SetColor("_EmissionColor", glowColor * 2.5f);
+            if (flashTimer <= 0f && material != null) material.SetColor("_EmissionColor", glowColor * 1.5f);
         }
     }
 }

@@ -84,8 +84,12 @@ public class Enemy : MonoBehaviour
         Health = new HealthSystem(maxHealth);
 
         materials = new Material[bodyRenderers.Length];
-        for (int i = 0; i < bodyRenderers.Length; i++) materials[i] = bodyRenderers[i].material;
-        SetGlow(glowColor * 2.2f);
+        for (int i = 0; i < bodyRenderers.Length; i++)
+        {
+            materials[i] = bodyRenderers[i].material;
+            materials[i].EnableKeyword("_EMISSION");   // make sure the glow can be changed
+        }
+        SetGlow(glowColor * 1.2f);
     }
 
     void OnEnable() { All.Add(this); }
@@ -215,7 +219,7 @@ public class Enemy : MonoBehaviour
         if (flashTimer > 0f)
         {
             flashTimer -= Time.deltaTime;
-            if (flashTimer <= 0f) SetGlow(glowColor * 2.2f);
+            if (flashTimer <= 0f) SetGlow(glowColor * 1.2f);
         }
 
         hazardCooldown -= Time.deltaTime;
@@ -232,11 +236,11 @@ public class Enemy : MonoBehaviour
     {
         shootTimer -= Time.deltaTime;
         // Glow brighter just before shooting, so the player can react
-        if (shootTimer < 0.45f && flashTimer <= 0f) SetGlow(Color.Lerp(glowColor, Color.white, 0.5f) * 5f);
+        if (shootTimer < 0.45f && flashTimer <= 0f) SetGlow(Color.Lerp(glowColor, Color.white, 0.5f) * 3f);
         if (shootTimer <= 0f)
         {
             shootTimer = shootInterval;
-            SetGlow(glowColor * 2.2f);
+            SetGlow(glowColor * 1.2f);
             if (bulletPrefab != null)
             {
                 Vector3 direction = target.position - transform.position;
@@ -265,7 +269,7 @@ public class Enemy : MonoBehaviour
         }
         // Blink faster and faster
         bool on = Mathf.Repeat(Time.time * Mathf.Lerp(6f, 20f, 1f - fuseTimer / fuseTime), 1f) > 0.5f;
-        SetGlow(on ? Color.white * 6f : glowColor * 2.2f);
+        SetGlow(on ? Color.white * 4f : glowColor * 1.2f);
 
         if (fuseTimer <= 0f) Die(false);   // blew itself up: no points
     }
@@ -280,11 +284,11 @@ public class Enemy : MonoBehaviour
         if (windupTimer > 0f)
         {
             windupTimer -= Time.deltaTime;
-            SetGlow(Color.Lerp(glowColor, Color.white, 0.6f) * 5f);
+            SetGlow(Color.Lerp(glowColor, Color.white, 0.6f) * 3f);
             if (windupTimer <= 0f)
             {
                 chargingTimer = 0.55f;
-                SetGlow(glowColor * 2.2f);
+                SetGlow(glowColor * 1.2f);
                 CameraRig.Shake(0.1f);
             }
             return;

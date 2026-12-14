@@ -27,7 +27,7 @@ public class ElectricZone : MonoBehaviour
 
     void Start()
     {
-        if (zoneRenderer != null) material = zoneRenderer.material;
+        if (zoneRenderer != null) { material = zoneRenderer.material; material.EnableKeyword("_EMISSION"); }
         timer = offTime + startDelay;
         SetState(0);
     }
@@ -46,11 +46,11 @@ public class ElectricZone : MonoBehaviour
         if (state == 1)
         {
             bool on = Mathf.Repeat(Time.time * 6f, 1f) > 0.5f;
-            material.SetColor("_EmissionColor", on ? warningColor * 2f : offColor * 0.5f);
+            material.SetColor("_EmissionColor", on ? warningColor * 0.9f : offColor * 0.12f);
         }
         else if (state == 2)
         {
-            float flicker = 2.5f + Mathf.PerlinNoise(Time.time * 20f, 0f) * 2f;
+            float flicker = 0.9f + Mathf.PerlinNoise(Time.time * 20f, 0f) * 0.7f;
             material.SetColor("_EmissionColor", activeColor * flicker);
         }
     }
@@ -58,7 +58,7 @@ public class ElectricZone : MonoBehaviour
     void SetState(int newState)
     {
         state = newState;
-        if (material != null && state == 0) material.SetColor("_EmissionColor", offColor * 0.5f);
+        if (material != null && state == 0) material.SetColor("_EmissionColor", offColor * 0.12f);
 
         if (sparks != null)
         {

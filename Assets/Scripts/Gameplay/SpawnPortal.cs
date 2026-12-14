@@ -20,7 +20,11 @@ public class SpawnPortal : MonoBehaviour
         enemyType = type;
         opened = true;
 
-        if (ringRenderer != null) ringRenderer.material.SetColor("_EmissionColor", color * 3f);
+        if (ringRenderer != null)
+        {
+            ringRenderer.material.EnableKeyword("_EMISSION");
+            ringRenderer.material.SetColor("_EmissionColor", color * 3f);
+        }
         if (particles != null)
         {
             ParticleSystem.MainModule main = particles.main;

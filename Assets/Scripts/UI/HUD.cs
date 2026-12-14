@@ -155,7 +155,7 @@ public class HUD : MonoBehaviour
         {
             // Big number = kills in a row, small text = the score multiplier it gives
             comboMultiplierText.text = s.Combo.ToString();
-            comboCountText.text = s.Multiplier > 1 ? "COMBO  ·  x" + s.Multiplier + " SCORE" : "COMBO";
+            comboCountText.text = s.Multiplier > 1 ? "COMBO  x" + s.Multiplier : "COMBO";
             comboBar.fillAmount = s.ComboTimeLeft01;
             if (multiplierColors != null && multiplierColors.Length > 0)
             {

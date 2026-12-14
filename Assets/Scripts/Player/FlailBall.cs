@@ -55,7 +55,7 @@ public class FlailBall : MonoBehaviour
         Instance = this;
         rb = GetComponent<Rigidbody>();
         normalScale = transform.localScale;
-        if (ballRenderer != null) ballMaterial = ballRenderer.material;
+        if (ballRenderer != null) { ballMaterial = ballRenderer.material; ballMaterial.EnableKeyword("_EMISSION"); }
     }
 
     void OnDestroy()
