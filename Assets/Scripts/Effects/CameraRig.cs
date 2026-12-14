@@ -9,7 +9,8 @@ public class CameraRig : MonoBehaviour
     public static CameraRig Instance;
 
     public Transform target;                         // the player
-    public Vector3 offset = new Vector3(0f, 23f, -14f);
+    public Vector3 offset = new Vector3(0f, 20f, -13.5f);
+    public float pitch = 60f;                        // how steeply the camera looks down
     [Range(0f, 1f)] public float followAmount = 0.3f; // 0 = fixed camera, 1 = locked to the player
     public float smoothing = 4f;
 
@@ -25,7 +26,7 @@ public class CameraRig : MonoBehaviour
     void Awake()
     {
         Instance = this;
-        baseRotation = Quaternion.LookRotation(-offset.normalized + Vector3.zero, Vector3.up);
+        baseRotation = Quaternion.Euler(pitch, 0f, 0f);
         basePosition = offset;
         transform.SetPositionAndRotation(basePosition, baseRotation);
     }

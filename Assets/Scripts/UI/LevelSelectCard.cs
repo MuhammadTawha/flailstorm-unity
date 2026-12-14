@@ -10,6 +10,7 @@ public class LevelSelectCard : MonoBehaviour
     public TMP_Text numberText;
     public TMP_Text nameText;
     public TMP_Text difficultyText;
+    public TMP_Text descriptionText;
     public TMP_Text bestText;
     public Image[] stars;
     public Image accentBar;
@@ -23,6 +24,7 @@ public class LevelSelectCard : MonoBehaviour
         nameText.text = level.levelName.ToUpper();
         difficultyText.text = level.difficultyLabel;
         difficultyText.color = level.accentColor;
+        descriptionText.text = unlocked ? level.description : "Clear the previous level to unlock";
         accentBar.color = level.accentColor;
         bestText.text = bestScore > 0 ? "BEST " + bestScore.ToString("N0") : (unlocked ? "NOT PLAYED" : "");
 

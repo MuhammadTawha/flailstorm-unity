@@ -51,48 +51,48 @@ public class AutoCapture : MonoBehaviour
         // Main menu
         SceneManager.LoadScene("MainMenu");
         yield return new WaitForSecondsRealtime(3f);
-        Shot("01_main_menu");
+        yield return Shot("01_main_menu");
 
         MainMenu menu = FindFirstObjectByType<MainMenu>();
         menu.OpenLevelSelect();
         yield return new WaitForSecondsRealtime(1.5f);
-        Shot("02_level_select");
+        yield return Shot("02_level_select");
 
         menu.OpenHowToPlay();
         yield return new WaitForSecondsRealtime(1.5f);
-        Shot("03_how_to_play");
+        yield return Shot("03_how_to_play");
 
         // Level 1 tutorial prompt
         GameSession.tutorialShownThisSession = false;
         yield return PlayLevel(0, false);
         yield return new WaitForSecondsRealtime(3f);
-        Shot("04_tutorial");
+        yield return Shot("04_tutorial");
 
         // Level 2 action with the bot playing
         GameSession.tutorialShownThisSession = true;
         yield return PlayLevel(1, true);
         yield return new WaitForSecondsRealtime(9f);
-        Shot("05_level2_action");
+        yield return Shot("05_level2_action");
         if (captureFrames) yield return RecordFrames("video_level2", 360);
         yield return new WaitForSecondsRealtime(5f);
-        Shot("06_level2_combo");
+        yield return Shot("06_level2_combo");
 
         // Level 3 with hazards
         yield return PlayLevel(2, true);
         yield return new WaitForSecondsRealtime(12f);
-        Shot("07_level3_hazards");
+        yield return Shot("07_level3_hazards");
 
         // Pause menu
         FindFirstObjectByType<PauseMenu>().TogglePause();
         yield return new WaitForSecondsRealtime(1f);
-        Shot("08_pause_menu");
+        yield return Shot("08_pause_menu");
         FindFirstObjectByType<PauseMenu>().Resume();
 
         // Boss fight
         WaveSpawnerSkip = true;
         yield return PlayLevel(3, true);
         yield return new WaitForSecondsRealtime(10f);
-        Shot("09_boss_fight");
+        yield return Shot("09_boss_fight");
         if (captureFrames) yield return RecordFrames("video_boss", 300);
         WaveSpawnerSkip = false;
 
@@ -108,7 +108,7 @@ public class AutoCapture : MonoBehaviour
         GameSession.lastNewHighScore = true;
         SceneManager.LoadScene("GameOver");
         yield return new WaitForSecondsRealtime(4f);
-        Shot("10_level_clear");
+        yield return Shot("10_level_clear");
 
         GameSession.lastWon = false;
         GameSession.lastStars = 0;
@@ -116,7 +116,7 @@ public class AutoCapture : MonoBehaviour
         GameSession.lastLivesLeft = 0;
         SceneManager.LoadScene("GameOver");
         yield return new WaitForSecondsRealtime(4f);
-        Shot("11_game_over");
+        yield return Shot("11_game_over");
 
         SaveSystem.DeleteSave();
         Debug.Log("AutoCapture finished");
@@ -155,9 +155,14 @@ public class AutoCapture : MonoBehaviour
         Time.captureFramerate = 0;
     }
 
-    void Shot(string name)
+    // Takes the screenshot, then waits a couple of frames so the file is written
+    // before the next step changes what is on screen
+    IEnumerator Shot(string name)
     {
         ScreenCapture.CaptureScreenshot(Path.Combine(folder, name + ".png"));
         Debug.Log("AutoCapture: " + name);
+        yield return null;
+        yield return null;
+        yield return null;
     }
 }

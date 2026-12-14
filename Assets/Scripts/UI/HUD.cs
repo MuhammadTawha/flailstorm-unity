@@ -136,10 +136,14 @@ public class HUD : MonoBehaviour
         timerText.text = StarRating.FormatTime(gm.LevelTime);
 
         // ---- wave and enemies
-        if (gm.spawner != null && gm.spawner.CurrentWave > 0)
+        if (boss != null)
         {
-            if (boss != null) waveText.text = "BOSS";
-            else waveText.text = "WAVE " + gm.spawner.CurrentWave + " / " + gm.spawner.TotalWaves;
+            waveText.text = "BOSS FIGHT";
+            enemiesText.text = gm.spawner.EnemiesRemaining > 0 ? gm.spawner.EnemiesRemaining + " ENEMIES" : "";
+        }
+        else if (gm.spawner != null && gm.spawner.CurrentWave > 0)
+        {
+            waveText.text = "WAVE " + gm.spawner.CurrentWave + " / " + gm.spawner.TotalWaves;
             enemiesText.text = gm.spawner.EnemiesRemaining + " ENEMIES";
         }
 
@@ -149,8 +153,9 @@ public class HUD : MonoBehaviour
         comboGroup.alpha = Mathf.MoveTowards(comboGroup.alpha, comboTarget, dt * 6f);
         if (s.Combo >= 2)
         {
-            comboMultiplierText.text = "x" + s.Multiplier;
-            comboCountText.text = s.Combo + " COMBO";
+            // Big number = kills in a row, small text = the score multiplier it gives
+            comboMultiplierText.text = s.Combo.ToString();
+            comboCountText.text = s.Multiplier > 1 ? "COMBO  ·  x" + s.Multiplier + " SCORE" : "COMBO";
             comboBar.fillAmount = s.ComboTimeLeft01;
             if (multiplierColors != null && multiplierColors.Length > 0)
             {
