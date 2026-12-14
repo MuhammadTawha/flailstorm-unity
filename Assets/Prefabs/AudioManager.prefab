@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8205103654615271258
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2972744976530730669}
+  - component: {fileID: 5746066820237496174}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2972744976530730669
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8205103654615271258}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5746066820237496174
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8205103654615271258}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9789c12377844b79b62d7f6b7f3833f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Flailstorm::AudioManager
+  sfxClips:
+  - {fileID: 8300000, guid: 938bf0d144d2745668b206f9e978bbee, type: 3}
+  - {fileID: 8300000, guid: 1db6bcb0730464f62836d0c6e481d4af, type: 3}
+  - {fileID: 8300000, guid: c276be02b47a64f269f18b2260d9ce86, type: 3}
+  - {fileID: 8300000, guid: 7406b4c98635e4728a915c8b907f1415, type: 3}
+  - {fileID: 8300000, guid: 0acc58f878bb049bc9d1b0cdaea34946, type: 3}
+  - {fileID: 8300000, guid: ba0d88c51917542b7941883477c88493, type: 3}
+  - {fileID: 8300000, guid: db418c08e13054461993dcdccb143bac, type: 3}
+  - {fileID: 8300000, guid: 2230b284b2c044e74a242071b68be23e, type: 3}
+  - {fileID: 8300000, guid: 334c736487af44d6d8da25d85366d454, type: 3}
+  - {fileID: 8300000, guid: 727cf4af5d84846d58152c057cee42e1, type: 3}
+  - {fileID: 8300000, guid: cc4352f048ce9493f9e064479b1e3876, type: 3}
+  - {fileID: 8300000, guid: 0df215c71e5dd45f59d691582b4007f0, type: 3}
+  - {fileID: 8300000, guid: ed03ef9e4896f4b01b8b8e9a8b5a960b, type: 3}
+  - {fileID: 8300000, guid: 8d13c4cc52a3f48329957fe399115561, type: 3}
+  - {fileID: 8300000, guid: fdb14d4e1a4c44035ae985aa8032eaa1, type: 3}
+  - {fileID: 8300000, guid: 78da6d2bd712545c3a564a91d94b6a44, type: 3}
+  - {fileID: 8300000, guid: 6a0331f4e1b6c409cb5bf5ee8e308f67, type: 3}
+  - {fileID: 8300000, guid: f2c405a288f894fb193b44a2659f8e49, type: 3}
+  - {fileID: 8300000, guid: 74957abce80aa420fa9e0f41bff2efdb, type: 3}
+  - {fileID: 8300000, guid: d42fee8d37b8946999f0bf2ac209fc1f, type: 3}
+  - {fileID: 8300000, guid: a81777a26fc8d4723b460e82d8b1ab5f, type: 3}
+  - {fileID: 8300000, guid: 0f0585cd795cc46e2a2cf22cd63773ee, type: 3}
+  - {fileID: 8300000, guid: 511b6bb7a09c34674908d56e2e9967a0, type: 3}
+  - {fileID: 8300000, guid: 63938eedb6b3e441a944b7295c068d5e, type: 3}
+  - {fileID: 8300000, guid: 8587ce00d95af4743829134846f0fd5e, type: 3}
+  - {fileID: 8300000, guid: 1c7017a4d46d74e8d99f23ff93da8c96, type: 3}
+  - {fileID: 8300000, guid: 27efb9f80a0514489b71492206de6d08, type: 3}
+  - {fileID: 8300000, guid: af1a9cf0d3c964f188f2812e2acb2812, type: 3}
+  - {fileID: 8300000, guid: f3a24b11b78444842ba18befa95fa732, type: 3}
+  menuMusic: {fileID: 8300000, guid: 4826c33cc785446869afaadca04addc6, type: 3}
+  gameMusic: {fileID: 8300000, guid: f99e471fe8993415fb36ba839ca8866f, type: 3}
+  bossMusic: {fileID: 8300000, guid: 2924cab481aa44ac0abeeb28eac0088b, type: 3}
+  sceneMusic: {fileID: 0}
+  musicLevel: 0.55
+  voices: 16
