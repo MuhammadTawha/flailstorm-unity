@@ -78,6 +78,7 @@ public static partial class FlailstormBuilder
 
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
+        EnsureEmissionOn();
         Debug.Log("[Builder] Flailstorm build complete");
     }
 
@@ -261,6 +262,25 @@ public static partial class FlailstormBuilder
             new EditorBuildSettingsScene(ScenesDir + "/Gameplay.unity", true),
             new EditorBuildSettingsScene(ScenesDir + "/GameOver.unity", true),
         };
+    }
+
+    // Every Lit material in this game glows, so make sure the emission
+    // keyword is switched on (Unity can drop it when materials are re-imported)
+    static void EnsureEmissionOn()
+    {
+        int fixedCount = 0;
+        foreach (string guid in AssetDatabase.FindAssets("t:Material", new[] { MaterialsDir }))
+        {
+            Material m = AssetDatabase.LoadAssetAtPath<Material>(AssetDatabase.GUIDToAssetPath(guid));
+            if (m == null || m.shader == null || m.shader.name != "Universal Render Pipeline/Lit") continue;
+            if (m.IsKeywordEnabled("_EMISSION")) continue;
+            m.EnableKeyword("_EMISSION");
+            m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
+            EditorUtility.SetDirty(m);
+            fixedCount++;
+        }
+        AssetDatabase.SaveAssets();
+        Debug.Log("[Builder] Emission switched on for " + fixedCount + " materials");
     }
 }
 

@@ -114,7 +114,7 @@ public static partial class FlailstormBuilder
     }
 
     // ------------------------------------------------------------------ UI sprites
-    static Sprite spFadeRight, spRounded, spOutline, spGlow, spCircle, spRingThick, spDiamond, spStar, spLock, spVignette, spPill, spWhite;
+    static Sprite spFadeRight, spFadeDown, spRounded, spOutline, spGlow, spCircle, spRingThick, spDiamond, spStar, spLock, spVignette, spPill, spWhite;
 
     static void CreateSprites()
     {
@@ -127,6 +127,7 @@ public static partial class FlailstormBuilder
         spRingThick = MakeSprite(d + "RingThick.png", MakeRingSolid(128, 0.72f, 1f), Vector4.zero);
         spDiamond = MakeSprite(d + "Diamond.png", MakePolygon(64, 4, 0f), Vector4.zero);
         spFadeRight = MakeSprite(d + "FadeRight.png", HorizontalFade(256, 16), Vector4.zero);
+        spFadeDown = MakeSprite(d + "FadeDown.png", VerticalFade(16, 256), Vector4.zero);
         spStar = MakeSprite(d + "Star.png", MakeStar(128), Vector4.zero);
         spLock = MakeSprite(d + "Lock.png", MakeLock(128), Vector4.zero);
         spVignette = MakeSprite(d + "Vignette.png", MakeVignette(256), Vector4.zero);
@@ -150,6 +151,16 @@ public static partial class FlailstormBuilder
                 float a = 1f - Mathf.SmoothStep(0f, 1f, x / (float)(w - 1));
                 t.SetPixel(x, y, new Color(1f, 1f, 1f, a));
             }
+        return t;
+    }
+
+    // Opaque at the top, fading to transparent at the bottom
+    static Texture2D VerticalFade(int w, int h)
+    {
+        Texture2D t = new Texture2D(w, h, TextureFormat.RGBA32, false);
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
+                t.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.SmoothStep(0f, 1f, y / (float)(h - 1))));
         return t;
     }
 
@@ -501,9 +512,9 @@ public static partial class FlailstormBuilder
         outer.SetTextureScale("_BaseMap", new Vector2(30f, 30f));
         outer.SetTextureScale("_EmissionMap", new Vector2(30f, 30f));
         Lit("Wall", new Color(0.06f, 0.07f, 0.13f), Color.black, 0.7f, 0.6f);
-        Lit("WallStrip", Palette.Cyan * 0.3f, Palette.Cyan * 3f, 0.5f, 0f);
+        Lit("WallStrip", Palette.Cyan * 0.3f, Palette.Cyan * 1.4f, 0.5f, 0f);
         Lit("Pillar", new Color(0.08f, 0.09f, 0.16f), Color.black, 0.8f, 0.7f);
-        Lit("PillarCap", Palette.Magenta * 0.3f, Palette.Magenta * 3f, 0.5f, 0f);
+        Lit("PillarCap", Palette.Magenta * 0.3f, Palette.Magenta * 1.4f, 0.5f, 0f);
 
         // Player and ball
         Lit("PlayerCore", Palette.Cyan * 0.4f, Palette.Cyan * 2.5f, 0.8f, 0f);
@@ -516,17 +527,17 @@ public static partial class FlailstormBuilder
         Additive("TrailCyan", Palette.Cyan * 2f, softCircleTexture);
 
         // Enemies
-        Lit("Enemy_Chaser", Palette.Red * 0.3f, Palette.Red * 2.2f, 0.7f, 0.2f);
-        Lit("Enemy_Mini", Palette.Pink * 0.3f, Palette.Pink * 2.2f, 0.7f, 0.2f);
-        Lit("Enemy_Shooter", Palette.Orange * 0.3f, Palette.Orange * 2.2f, 0.7f, 0.2f);
-        Lit("Enemy_Splitter", Palette.Green * 0.3f, Palette.Green * 2.2f, 0.7f, 0.2f);
-        Lit("Enemy_Bomber", Palette.Yellow * 0.3f, Palette.Yellow * 2.2f, 0.7f, 0.2f);
-        Lit("Enemy_Brute", Palette.Purple * 0.3f, Palette.Purple * 2.2f, 0.7f, 0.4f);
+        Lit("Enemy_Chaser", Palette.Red * 0.3f, Palette.Red * 1.2f, 0.7f, 0.2f);
+        Lit("Enemy_Mini", Palette.Pink * 0.3f, Palette.Pink * 1.2f, 0.7f, 0.2f);
+        Lit("Enemy_Shooter", Palette.Orange * 0.3f, Palette.Orange * 1.2f, 0.7f, 0.2f);
+        Lit("Enemy_Splitter", Palette.Green * 0.3f, Palette.Green * 1.2f, 0.7f, 0.2f);
+        Lit("Enemy_Bomber", Palette.Yellow * 0.3f, Palette.Yellow * 1.2f, 0.7f, 0.2f);
+        Lit("Enemy_Brute", Palette.Purple * 0.3f, Palette.Purple * 1.2f, 0.7f, 0.4f);
         Lit("BruteArmour", new Color(0.12f, 0.12f, 0.2f), Color.black, 0.85f, 0.9f);
         Lit("EnemyEye", Color.white, Color.white * 4f, 0.5f, 0f);
-        Lit("Boss_Core", Palette.Purple * 0.3f, Palette.Purple * 3f, 0.8f, 0.3f);
-        Lit("Boss_Plate", new Color(0.15f, 0.12f, 0.25f), Palette.Purple * 2.5f, 0.85f, 0.8f);
-        Lit("Boss_Ring", new Color(0.2f, 0.1f, 0.2f), Palette.Red * 3f, 0.8f, 0.5f);
+        Lit("Boss_Core", Palette.Purple * 0.3f, Palette.Purple * 1.6f, 0.8f, 0.3f);
+        Lit("Boss_Plate", new Color(0.15f, 0.12f, 0.25f), Palette.Purple * 1.5f, 0.85f, 0.8f);
+        Lit("Boss_Ring", new Color(0.2f, 0.1f, 0.2f), Palette.Red * 1.1f, 0.8f, 0.5f);
         Lit("Bullet", Palette.Orange * 0.5f, Palette.Orange * 4f, 0.5f, 0f);
         Lit("BossBullet", Palette.Red * 0.5f, Palette.Red * 4f, 0.5f, 0f);
 
@@ -537,10 +548,10 @@ public static partial class FlailstormBuilder
         Lit("PowerShield", Palette.Cyan * 0.4f, Palette.Cyan * 3f, 0.7f, 0f);
         Lit("PowerMagnet", Palette.Yellow * 0.4f, Palette.Yellow * 3f, 0.7f, 0f);
         Unlit("Beacon", new Color(1f, 1f, 1f, 0.12f), true);
-        Lit("Hazard", new Color(0.03f, 0.05f, 0.1f), new Color(0.1f, 0.3f, 0.6f) * 0.5f, 0.9f, 0.2f);
+        Lit("Hazard", new Color(0.03f, 0.05f, 0.1f), new Color(0.1f, 0.3f, 0.6f) * 0.12f, 0.9f, 0.2f);
         Lit("HazardBorder", Palette.Yellow * 0.3f, Palette.Yellow * 1.5f, 0.5f, 0f);
         Lit("Laser", Palette.Red, Palette.Red * 6f, 0.5f, 0f);
-        Lit("Portal", Color.black, Color.white * 3f, 0.5f, 0f);
+        Lit("Portal", Color.black, Color.white * 1.5f, 0.5f, 0f);
         Lit("Decor", new Color(0.05f, 0.05f, 0.1f), Palette.Purple * 1.5f, 0.8f, 0.5f);
         Lit("DecorCyan", new Color(0.05f, 0.05f, 0.1f), Palette.Cyan * 1.5f, 0.8f, 0.5f);
         Lit("DecorMagenta", new Color(0.05f, 0.05f, 0.1f), Palette.Magenta * 1.5f, 0.8f, 0.5f);

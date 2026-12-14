@@ -302,7 +302,8 @@ public static partial class FlailstormBuilder
         lockBg.type = Image.Type.Sliced;
         lockBg.color = new Color(0.01f, 0.01f, 0.03f, 0.78f);
         lockBg.raycastTarget = false;
-        Img(lockRt, "LockIcon", spLock, new Color(1f, 1f, 1f, 0.8f), Center, Center, new Vector2(0f, -10f), new Vector2(90f, 90f));
+        // The padlock sits where the stars would be, so it never covers the text
+        Img(lockRt, "LockIcon", spLock, new Color(1f, 1f, 1f, 0.85f), BottomCenter, Center, new Vector2(0f, 110f), new Vector2(76f, 76f));
         card.lockOverlay = lockRt.gameObject;
 
         Button b = rt.gameObject.AddComponent<Button>();
@@ -476,6 +477,14 @@ public static partial class FlailstormBuilder
 
         // Damage flash (red vignette)
         hud.damageFlash = FullImage(c, "DamageFlash", spVignette, new Color(1f, 0.1f, 0.25f, 0f));
+
+        // Dark fade along the top edge so the HUD text is always readable
+        Image topShade = Img(c, "TopShade", spFadeDown, new Color(0.01f, 0.01f, 0.03f, 0.85f), TopCenter, TopCenter, Vector2.zero, new Vector2(100f, 230f));
+        RectTransform shadeRt = topShade.rectTransform;
+        shadeRt.anchorMin = new Vector2(0f, 1f);
+        shadeRt.anchorMax = new Vector2(1f, 1f);
+        shadeRt.sizeDelta = new Vector2(0f, 230f);
+        topShade.raycastTarget = false;
 
         // ---- Top left: hull + lives
         RectTransform hull = Place(UIObject("HullPanel", c), TopLeft, TopLeft, new Vector2(40f, -34f), new Vector2(520f, 120f));
