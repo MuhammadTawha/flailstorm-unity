@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f9f059df7d1e49ca9921b542d684a4f, type: 3}
+  m_Name: Level2_Overload
+  m_EditorClassIdentifier: Flailstorm::LevelData
+  levelName: Overload
+  difficultyLabel: MEDIUM
+  description: Shooters and Splitters. Mind the electric floor!
+  accentColor: {r: 1, g: 0.8, b: 0.2, a: 1}
+  waveCount: 4
+  startBudget: 6
+  budgetPerWave: 3
+  enemyTypes: 000000000100000002000000
+  spawnInterval: 1.1
+  maxAliveEnemies: 9
+  enemySpeedMultiplier: 1
+  enemyHealthMultiplier: 1
+  electricZones: 4
+  laserFence: 0
+  bossFight: 0
+  parTime: 170
+  showTutorial: 0

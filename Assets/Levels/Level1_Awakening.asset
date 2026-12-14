@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f9f059df7d1e49ca9921b542d684a4f, type: 3}
+  m_Name: Level1_Awakening
+  m_EditorClassIdentifier: Flailstorm::LevelData
+  levelName: Awakening
+  difficultyLabel: EASY
+  description: Learn to swing. Smash the Chasers.
+  accentColor: {r: 0.13, g: 0.9, b: 1, a: 1}
+  waveCount: 3
+  startBudget: 4
+  budgetPerWave: 3
+  enemyTypes: 00000000
+  spawnInterval: 1.3
+  maxAliveEnemies: 6
+  enemySpeedMultiplier: 0.85
+  enemyHealthMultiplier: 1
+  electricZones: 0
+  laserFence: 0
+  bossFight: 0
+  parTime: 120
+  showTutorial: 1

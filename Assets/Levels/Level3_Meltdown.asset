@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f9f059df7d1e49ca9921b542d684a4f, type: 3}
+  m_Name: Level3_Meltdown
+  m_EditorClassIdentifier: Flailstorm::LevelData
+  levelName: Meltdown
+  difficultyLabel: HARD
+  description: Bombers, armoured Brutes and closing lasers.
+  accentColor: {r: 1, g: 0.25, b: 0.85, a: 1}
+  waveCount: 5
+  startBudget: 8
+  budgetPerWave: 4
+  enemyTypes: 0000000001000000020000000300000004000000
+  spawnInterval: 0.95
+  maxAliveEnemies: 12
+  enemySpeedMultiplier: 1.12
+  enemyHealthMultiplier: 1.15
+  electricZones: 6
+  laserFence: 1
+  bossFight: 0
+  parTime: 240
+  showTutorial: 0

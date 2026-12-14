@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f9f059df7d1e49ca9921b542d684a4f, type: 3}
+  m_Name: Level4_CoreWarden
+  m_EditorClassIdentifier: Flailstorm::LevelData
+  levelName: Core Warden
+  difficultyLabel: BOSS
+  description: Break the shields. Destroy the core.
+  accentColor: {r: 1, g: 0.2, b: 0.35, a: 1}
+  waveCount: 2
+  startBudget: 6
+  budgetPerWave: 4
+  enemyTypes: 000000000300000001000000
+  spawnInterval: 1
+  maxAliveEnemies: 8
+  enemySpeedMultiplier: 1.15
+  enemyHealthMultiplier: 1.1
+  electricZones: 2
+  laserFence: 0
+  bossFight: 1
+  parTime: 210
+  showTutorial: 0
