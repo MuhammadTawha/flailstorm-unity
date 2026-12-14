@@ -593,8 +593,8 @@ public static partial class FlailstormBuilder
         // Emission is always on so scripts can make things glow or flash at runtime
         m.EnableKeyword("_EMISSION");
         m.SetColor("_EmissionColor", emission);
-        // "None" keeps URP from switching the emission keyword off (EmissiveIsBlack would)
-        m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
+        // URP only keeps the emission keyword when the material is marked as emissive
+        m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
         return SaveMaterial(name, m);
     }
 

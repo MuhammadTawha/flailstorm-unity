@@ -273,9 +273,11 @@ public static partial class FlailstormBuilder
         {
             Material m = AssetDatabase.LoadAssetAtPath<Material>(AssetDatabase.GUIDToAssetPath(guid));
             if (m == null || m.shader == null || m.shader.name != "Universal Render Pipeline/Lit") continue;
-            if (m.IsKeywordEnabled("_EMISSION")) continue;
+            bool markedEmissive = (m.globalIlluminationFlags & MaterialGlobalIlluminationFlags.AnyEmissive) != 0;
+            if (m.IsKeywordEnabled("_EMISSION") && markedEmissive) continue;
             m.EnableKeyword("_EMISSION");
-            m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
+            // URP turns the keyword back off unless the material is marked as emissive
+            m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
             EditorUtility.SetDirty(m);
             fixedCount++;
         }

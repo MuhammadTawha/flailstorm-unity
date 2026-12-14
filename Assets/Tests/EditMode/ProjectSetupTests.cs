@@ -123,6 +123,21 @@ public class ProjectSetupTests
     }
 
     [Test]
+    public void LitMaterials_KeepTheirNeonGlow()
+    {
+        // URP removes the emission keyword from materials that are not marked as emissive,
+        // which makes the neon objects render dark. Every Lit material here must glow.
+        foreach (string guid in AssetDatabase.FindAssets("t:Material", new[] { "Assets/Materials" }))
+        {
+            string path = AssetDatabase.GUIDToAssetPath(guid);
+            Material m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (m.shader.name != "Universal Render Pipeline/Lit") continue;
+            Assert.IsTrue(m.IsKeywordEnabled("_EMISSION"), path + " has emission switched off");
+            Assert.AreNotEqual(0, (int)(m.globalIlluminationFlags & MaterialGlobalIlluminationFlags.AnyEmissive), path + " is not marked as emissive");
+        }
+    }
+
+    [Test]
     public void AudioManager_HasEverySoundAndMusic()
     {
         AudioManager am = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/AudioManager.prefab").GetComponent<AudioManager>();
